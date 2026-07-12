@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Shooter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(#000428,#004e92);
+    font-family:Arial,sans-serif;
+    color:white;
+}
+
+canvas{
+    display:block;
+}
+
+#ui{
+    position:absolute;
+    top:15px;
+    left:15px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#menu{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.75);
+}
+
+#menu h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+#menu p{
+    margin-bottom:30px;
+    font-size:20px;
+}
+
+button{
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#00d4ff;
+    color:black;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+Score: <span id="score">0</span>
+&nbsp;&nbsp;
+Lives: <span id="lives">3</span>
+</div>
+
+<div id="menu">
+<h1>GALAXY SHOOTER</h1>
+<p>Click Start and shoot every enemy!</p>
+<button id="startBtn">START GAME</button>
+</div>
+
+<canvas id="game"></canvas>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+const scoreText=document.getElementById("score");
+const livesText=document.getElementById("lives");
+const menu=document.getElementById("menu");
+const startBtn=document.getElementById("startBtn");
+
+let score=0;
+let lives=3;
+
+startBtn.onclick=()=>{
+menu.style.display="none";
+startGame();
+};
+
+function startGame(){
+ctx.fillStyle="white";
+ctx.font="40px Arial";
+ctx.fillText("Loading Game...",canvas.width/2-130,canvas.height/2);
+}
+</script>
+
+</body>
+</html>
